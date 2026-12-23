@@ -9,7 +9,7 @@ nav a:hover { text-decoration: underline; }
 nav .mark { display: flex; align-items: center; gap: 10px; font-weight: 600; margin-right: auto; }
 nav svg { width: 18px; height: 18px; display: block; }
 header { padding: 72px 0 24px; }
-h1 { margin: 0 0 16px; font-size: clamp(38px, 8vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; font-stretch: expanded; text-wrap: balance; }
+h1 { margin: 0 0 16px; font-size: clamp(38px, 8vw, 64px); line-height: 1.04; letter-spacing: -.035em; font-weight: 650; text-wrap: balance; }
 header p { margin: 0; font-size: 21px; line-height: 1.45; color: var(--soft); max-width: 34rem; }
 main { padding: 24px 0 72px; }
 h2 { margin: 2.4em 0 .5em; font-size: 24px; line-height: 1.25; letter-spacing: -.015em; font-weight: 600; }
