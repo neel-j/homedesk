@@ -13,7 +13,7 @@
 <nav><a class="mark" href="index.html"><img src="icon.png" alt="" width="28" height="28">Homedesk</a><a href="setup.html">Setup</a><a href="support.html">Support</a><a href="privacy.html">Privacy</a></nav>
 <header><h1>Set up your computer</h1><p>Open this page on the computer you want to use from your iPad or iPhone, then follow its steps.</p></header>
 <main>
-<p><a href="#windows">Windows</a> · <a href="#raspberry-pi">Raspberry Pi</a> · <a href="#linux">Linux</a> · <a href="support.html">Mac</a></p>
+<p><a href="#windows">Windows</a> · <a href="#raspberry-pi">Raspberry Pi</a> · <a href="#linux">Linux</a> · <a href="#wake">Waking</a> · <a href="support.html">Mac</a></p>
 
 <h2 id="windows">Windows</h2>
 <p>Windows needs a small free program that lets Homedesk in. We suggest TightVNC.</p>
@@ -59,6 +59,23 @@ GDK_BACKEND=x11 tigervncserver :1 -localhost no -SecurityTypes RA2_256,RA2 -- xf
 <p>In Homedesk, choose <strong>Linux</strong>, set the port to 5901, and set the desktop size to <strong>Fit this device</strong>. To stop it, type <code>tigervncserver -kill :1</code>.</p>
 <p>Linux may ask for a password to create a color managed device. Choose <strong>Cancel</strong>. The desktop works without it.</p>
 <p>Ubuntu's own desktop can only be shared with RDP, which Homedesk does not use, so make a separate desktop there. On KDE, Krfb works too, but someone at the computer has to allow each connection, and it does not encrypt it.</p>
+
+<h2 id="wake">Wake it from your iPad or iPhone</h2>
+<p>A Windows or Linux computer can sleep until you need it. It has to be connected by cable. A Raspberry Pi cannot be woken this way.</p>
+<h3>Windows</h3>
+<ol>
+<li>Open Settings, then Network &amp; internet, then Ethernet. Note the <strong>Physical address (MAC)</strong>.</li>
+<li>Open Device Manager, then Network adapters. Open your network card and choose <strong>Power Management</strong>.</li>
+<li>Tick <strong>Allow this device to wake the computer</strong> and <strong>Only allow a magic packet to wake the computer</strong>.</li>
+<li>To wake it when it is shut down too, turn on Wake on LAN in the PC's BIOS, and turn off fast startup in the power options of Windows.</li>
+</ol>
+<h3>Linux</h3>
+<p>The first line shows the name and the hardware address of your card, next to link/ether. Use the names of your own card and connection in the other two.</p>
+<pre><code>ip link
+sudo ethtool -s eth0 wol g
+nmcli connection modify "Wired connection 1" 802-3-ethernet.wake-on-lan magic</code></pre>
+<h3>In Homedesk</h3>
+<p>Open the ••• menu of the computer, choose <strong>Wake</strong>, and type the hardware address. If a Mac in your list is set up for Status and power, it can find the address for you, and it calls the sleeping computer too. That works best.</p>
 
 <div class="note"><p>Never open port 5900 or 5901 on your router to the internet. Criminals look for them and guess passwords. To connect from somewhere else, use a VPN such as Tailscale.</p></div>
 </main>

@@ -31,7 +31,21 @@
 <h2>There is no sound, or the video is not smooth</h2>
 <p>Sound and smooth video need high performance: a Mac with Apple silicon, macOS 14 or later, and a fast connection. Sound also needs a Desktop size other than <strong>Same as the Mac</strong>. A Mac allows one such connection at a time. If the video cannot get through, Homedesk uses Standard and tells you.</p>
 <h2>After the Mac restarts</h2>
-<p>If FileVault is on, the Mac cannot be reached until someone unlocks it.</p>
+<p>If FileVault is on, a Mac that has restarted cannot show its screen until someone unlocks it. Homedesk can do that. Open the ••• menu of your Mac, choose <strong>Status and power</strong>, then <strong>Unlock</strong>. When it has started, connect and sign in at its login window.</p>
+<p>This needs a Mac with Apple silicon, macOS 26 or later, and Remote Login turned on before the restart. A cable is best. Wi-Fi works too, if the Mac knew the network before. After a few wrong passwords the Mac makes everyone wait, longer each time.</p>
+<p>A VPN such as Tailscale does not run on a locked Mac. To unlock it from far away you need a VPN on your router, or on another device at home.</p>
+<h2 id="status">Status and power</h2>
+<p>Homedesk can show how your Mac is doing, wake it, restart it and shut it down. Turn on Remote Login once, while you are at the Mac:</p>
+<ol>
+<li>On the Mac, open System Settings, then General, then Sharing.</li>
+<li>Turn on <strong>Remote Login</strong>. Choose the button next to it, and check that your account is allowed.</li>
+<li>In Homedesk, open the ••• menu of your Mac and choose <strong>Status and power</strong>, then <strong>Continue</strong>.</li>
+</ol>
+<p>The first time, Homedesk shows a code and remembers it. To compare it, type this in Terminal on the Mac:</p>
+<pre><code>ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub</code></pre>
+<p>Restarting and shutting down need an administrator account. Apps close, and work that is not saved is lost. A Mac that is shut down can only be started with its power button.</p>
+<h2>Wake a sleeping computer</h2>
+<p>On the Mac, open System Settings, then Energy, and turn on <strong>Wake for network access</strong>. An Apple TV or HomePod at home helps, because it wakes the Mac when you want to connect. Windows and Linux computers can be woken too. <a href="setup.html#wake">See the steps.</a></p>
 <h2>Another device, or a refund</h2>
 <p>One purchase covers iPhone and iPad. On another device, sign in to the App Store with the same Apple Account and download Homedesk again. Apple takes the payments, so refunds go through Apple, at <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</p>
 <h2>Contact</h2>
