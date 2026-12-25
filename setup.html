@@ -75,7 +75,7 @@ GDK_BACKEND=x11 tigervncserver :1 -localhost no -SecurityTypes RA2_256,RA2 -- xf
 sudo ethtool -s eth0 wol g
 nmcli connection modify "Wired connection 1" 802-3-ethernet.wake-on-lan magic</code></pre>
 <h3>In Homedesk</h3>
-<p>Open the ••• menu of the computer, choose <strong>Wake</strong>, and type the hardware address. If a Mac in your list is set up for Status and power, it can find the address for you, and it calls the sleeping computer too. That works best.</p>
+<p>Open the ••• menu of the computer, choose <strong>Wake</strong>, and type the hardware address. If a Mac in your list is set up for Status and power, it can find the address for you, and it calls the sleeping computer too. That works best. Without a second Mac, waking often works only for about 20 minutes after you last used the computer from your iPhone or iPad.</p>
 
 <div class="note"><p>Never open port 5900 or 5901 on your router to the internet. Criminals look for them and guess passwords. To connect from somewhere else, use a VPN such as Tailscale.</p></div>
 </main>
